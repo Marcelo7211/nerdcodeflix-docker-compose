@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>App Docker</title>
+        <style>body { font-family: sans-serif; text-align: center; padding: 50px; }</style>
+    </head>
+    <body>
+        <h1>Frontend Docker</h1>
+        <button onclick="buscarDados()">Chamar Backend</button>
+        <p id="resposta"></p>
+
+        <script>
+            function buscarDados() {
+                // Ao acessar de um navegador externo, use localhost + porta mapeada
+                fetch('http://localhost:3000/mensagem')
+                    .then(response => response.text())
+                    .then(data => document.getElementById('resposta').innerText = data)
+                    .catch(err => document.getElementById('resposta').innerText = "Erro ao conectar");
+            }
+        </script>
+    </body>
+</html>
